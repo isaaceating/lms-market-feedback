@@ -40,10 +40,14 @@
         },
         "$other": {
           ".validate": false
+        },
+        "favorites": {
+          ".validate": "newData.hasChild('0') && (!newData.hasChild('1') || newData.child('0').val() !== newData.child('1').val()) && (!newData.hasChild('2') || (newData.hasChild('1') && newData.child('0').val() !== newData.child('2').val() && newData.child('1').val() !== newData.child('2').val()))",
+          "$slot": {
+            ".validate": "($slot === '0' || $slot === '1' || $slot === '2') && newData.isString() && newData.val().matches(/^(金園排骨|金品義大利麵|明月粢粑|東海蓮心雞爪凍|豆蘇朋|瑪莉屋披薩|溫家無糖仙草|紅龍雞塊|阿財粉粿|新口味蛋黃酥|私房手作酥皮蛋黃酥|金門黑珍珠饅頭|新竹曾記餡餅|二良脆皮烤饅頭|安平手工蛋捲|【CheersJelly】舉杯低卡蒟蒻凍|布朗主廚貝果|帝王食補|王水成深坑臭豆腐|古寶無患子)$/)"
+          }
         }
       }
     }
   }
 }
-
-

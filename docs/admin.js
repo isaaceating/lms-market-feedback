@@ -37,8 +37,11 @@ async function loadRows() {
   if (!response.ok) throw new Error("讀取失敗，請稍後重試。");
   const records = Object.values((await response.json()) ?? {});
   records.sort((a,b) => b.submittedAt - a.submittedAt);
-  return records.map(record => columns.map(([key]) =>
-    key === "submittedAt" ? dateFormat.format(record[key]) : record[key] ?? ""));
+  return records.map(record => columns.map(([key]) => {
+      if (key === "submittedAt") return dateFormat.format(record[key]);
+      if (key === "favorites") return (record.favorites ?? []).join("、");
+      return record[key] ?? "";
+    }));
 }
 
 function render(rows) {

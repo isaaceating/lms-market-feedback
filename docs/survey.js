@@ -4,6 +4,16 @@ const form = document.querySelector("#survey");
 const button = form.querySelector("button");
 const error = document.querySelector("#error");
 const id = crypto.randomUUID();
+const options = [...form.querySelectorAll('input[name="favorites"]')];
+function updateFavorites() {
+  const count = options.filter(option => option.checked).length;
+  for (const option of options) option.disabled = count >= 3 && !option.checked;
+  document.getElementById("favorite-limit").textContent =
+    count === 3 ? "已選 3 項；取消勾選後可改選其他商品。" : `可不選，最多選 3 項（已選 ${count} 項）。`;
+}
+form.querySelector(".product-options").addEventListener("change", updateFavorites);
+window.addEventListener("pageshow", () => { if (!form.elements.employeeId.disabled) updateFavorites(); });
+
 function showError(text) {
   error.textContent = text;
   error.style.display = "block";
@@ -19,7 +29,15 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   if (button.disabled) return;
   const record = { submittedAt: { ".sv": "timestamp" } };
-  for (const [key, value] of new FormData(form)) {
+  const answers = new FormData(form);
+  const favorites = answers.getAll("favorites");
+  if (favorites.length > 3) {
+    showError("市集回憶最多可選 3 項。");
+    return;
+  }
+  if (favorites.length) record.favorites = favorites;
+  answers.delete("favorites");
+  for (const [key, value] of answers) {
     record[key] = key.startsWith("rating") ? Number(value) : value.trim();
   }
   if (!record.employeeId || !record.englishName) {
