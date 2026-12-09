@@ -1,0 +1,49 @@
+{
+  "rules": {
+    "responses2026": {
+      ".read": "auth != null && auth.uid === 'PapF44Nbc9Qu2omlqGdJZ6mtTws2'",
+      "$id": {
+        ".write": "!data.exists() && newData.exists() && now < 1798473600000",
+        ".validate": "newData.hasChildren(['submittedAt','employeeId','englishName'])",
+        "submittedAt": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "employeeId": {
+          ".validate": "newData.isString() && newData.val().length <= 64 && newData.val().matches(/.*[^ \\t\\r\\n].*/)"
+        },
+        "englishName": {
+          ".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/.*[^ \\t\\r\\n].*/)"
+        },
+        "memory": {
+          ".validate": "newData.isString() && newData.val().length <= 3000"
+        },
+        "improvement": {
+          ".validate": "newData.isString() && newData.val().length <= 3000"
+        },
+        "wish": {
+          ".validate": "newData.isString() && newData.val().length <= 3000"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length <= 3000"
+        },
+        "rating0": {
+          ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)"
+        },
+        "rating1": {
+          ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)"
+        },
+        "rating2": {
+          ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)"
+        },
+        "rating3": {
+          ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
+
+
