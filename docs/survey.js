@@ -1,4 +1,4 @@
-import { databasePath, closesAt } from "./shared.js";
+import { databasePath, closesAt } from "./shared.js?v=20261214";
 
 const form = document.querySelector("#survey");
 const button = form.querySelector("button");
@@ -7,9 +7,10 @@ const id = crypto.randomUUID();
 const options = [...form.querySelectorAll('input[name="favorites"]')];
 function updateFavorites() {
   const count = options.filter(option => option.checked).length;
+  options[0].setCustomValidity(count ? "" : "請至少選擇一項商品或團購。");
   for (const option of options) option.disabled = count >= 3 && !option.checked;
   document.getElementById("favorite-limit").textContent =
-    count === 3 ? "已選 3 項；取消勾選後可改選其他商品。" : `可不選，最多選 3 項（已選 ${count} 項）。`;
+    count === 3 ? "已選 3 項，取消勾選後可改選其他商品。" : `必選 1 至 3 項（已選 ${count} 項）。`;
 }
 form.querySelector(".product-options").addEventListener("change", updateFavorites);
 window.addEventListener("pageshow", () => { if (!form.elements.employeeId.disabled) updateFavorites(); });
@@ -31,11 +32,11 @@ form.addEventListener("submit", async event => {
   const record = { submittedAt: { ".sv": "timestamp" } };
   const answers = new FormData(form);
   const favorites = answers.getAll("favorites");
-  if (favorites.length > 3) {
-    showError("市集回憶最多可選 3 項。");
+  if (!favorites.length || favorites.length > 3) {
+    showError("請選擇 1 至 3 項商品或團購。");
     return;
   }
-  if (favorites.length) record.favorites = favorites;
+  record.favorites = favorites;
   answers.delete("favorites");
   for (const [key, value] of answers) {
     record[key] = key.startsWith("rating") ? Number(value) : value.trim();

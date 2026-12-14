@@ -1,6 +1,6 @@
 import { config } from "./config.js";
 
-export const closesAt = Date.parse("2026-12-29T00:00:00+08:00");
+export const closesAt = Date.parse("2026-12-25T00:00:00+08:00");
 export const columns = [
   ["submittedAt", "送出時間（台灣）"], ["employeeId", "工號"], ["englishName", "姓名"],
   ["favorites", "最喜歡的商品／團購"], ["memory", "今年的市集回憶"], ["rating0", "商品種類與選擇"], ["rating1", "商品價格與優惠"],
