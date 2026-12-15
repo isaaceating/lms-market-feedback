@@ -3,7 +3,7 @@
     "responses2026": {
       ".read": "auth != null && auth.uid === 'PapF44Nbc9Qu2omlqGdJZ6mtTws2'",
       "$id": {
-        ".write": "!data.exists() && newData.exists() && now < 1798128000000",
+        ".write": "!data.exists() && newData.exists() && now < 1797584400000",
         ".validate": "newData.hasChildren(['submittedAt','employeeId','englishName','favorites'])",
         "submittedAt": {
           ".validate": "newData.isNumber() && newData.val() === now"

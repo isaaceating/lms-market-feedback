@@ -1,4 +1,4 @@
-import { databasePath, closesAt } from "./shared.js?v=20261214";
+import { databasePath, closesAt } from "./shared.js?v=20261215";
 
 const form = document.querySelector("#survey");
 const button = form.querySelector("button");
